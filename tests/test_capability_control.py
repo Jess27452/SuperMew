@@ -82,6 +82,7 @@ def test_defaults_seed_editable_skills_and_keyless_web(capability_control):
 
     assert {item.name for item in state["skills"]} == {
         "knowledge-base",
+        "medical-research",
         "sql-assistant",
         "web-research",
     }
