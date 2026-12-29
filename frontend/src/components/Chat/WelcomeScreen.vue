@@ -1,9 +1,9 @@
 <template>
   <section class="welcome-screen">
     <img :src="superMewMascot" class="welcome-avatar" alt="" aria-hidden="true" />
-    <span class="welcome-eyebrow"><i class="fa-solid fa-sparkles"></i> 喵喵已准备好</span>
-    <h2>你好，我是喵喵。</h2>
-    <p>我会在回答时检索你的知识库、展示处理过程，并把每个关键结论链接回原始证据。</p>
+    <span class="welcome-eyebrow"><i class="fa-solid fa-flask"></i> 医学文献研究助手</span>
+    <h2>MedScholar</h2>
+    <p>检索 PubMed 与已上传的医学论文，比较研究证据，并提供可核验的文献引用。本工具仅供研究与教育使用。</p>
 
     <div class="welcome-mode-grid" aria-label="快速选择能力">
       <button
@@ -53,7 +53,7 @@ import type { CapabilitySkill } from '@/types/capabilities';
 import superMewMascot from '@/assets/images/supermew-mascot.webp';
 
 const capabilityStore = useCapabilityStore();
-const featuredNames = ['knowledge-base', 'web-research', 'sql-assistant'];
+const featuredNames = ['medical-research', 'knowledge-base', 'web-research'];
 const featuredSkills = computed(() =>
   featuredNames
     .map((name) => capabilityStore.skills.find((skill) => skill.name === name))
