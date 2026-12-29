@@ -14,6 +14,7 @@ from backend.core.settings import (
 from backend.tools.contracts import TOOL_RESULT_V1_SCHEMA
 from backend.tools.control import describe_skill, tool_search
 from backend.tools.knowledge import search_knowledge_base
+from backend.tools.pubmed import make_pubmed_search
 from backend.tools.registry import (
     ToolDescriptor,
     ToolExposure,
@@ -41,6 +42,11 @@ class _StrictInput(BaseModel):
 
 class KnowledgeQuery(_StrictInput):
     query: str = Field(min_length=1, max_length=16_000)
+
+
+class PubMedSearchInput(_StrictInput):
+    query: str = Field(min_length=1, max_length=1_000)
+    limit: int = Field(default=5, ge=1, le=8)
 
 
 class WeatherQuery(_StrictInput):
@@ -339,6 +345,30 @@ def build_default_tool_registry(
             response_max_bytes=web_settings.fetch_response_max_bytes,
             run_total_max_bytes=web_settings.fetch_run_total_max_bytes,
         ),
+        exposure=ToolExposure.DEFERRED,
+    )
+    registry.register(
+        ToolDescriptor(
+            name="search_pubmed",
+            description=(
+                "Search PubMed for public biomedical literature and return real "
+                "PMIDs, metadata, and available abstracts. Never send patient data."
+            ),
+            group="medical-research",
+            version="1.0.0",
+            input_schema=PubMedSearchInput.model_json_schema(),
+            output_schema=TOOL_RESULT_V1_SCHEMA,
+            timeout=22.0,
+            max_concurrency=1,
+            idempotent=True,
+            required_roles=frozenset(),
+            required_secrets=frozenset(),
+            requires_approval=False,
+            network_policy="restricted",
+            result_size_limit=65_536,
+            resource_scope="public-web",
+        ),
+        make_pubmed_search,
         exposure=ToolExposure.DEFERRED,
     )
     if freeze:
