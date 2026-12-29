@@ -5,7 +5,7 @@
         <img :src="superMewMark" class="brand-mark-image" alt="" />
       </div>
       <div class="brand-copy">
-        <h1>喵喵助手</h1>
+        <h1>MedScholar</h1>
         <span>Knowledge Copilot</span>
       </div>
     </div>
@@ -13,7 +13,7 @@
     <div class="workspace-switcher">
       <span class="workspace-orb" aria-hidden="true"></span>
       <span class="workspace-copy">
-        <strong>SuperMew 知识空间</strong>
+        <strong>医学文献工作台</strong>
         <small>{{ workspaceMeta }}</small>
       </span>
       <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
@@ -99,7 +99,7 @@
         </p>
 
         <div v-if="!recentThreads.length" class="recent-empty">
-          还没有历史对话，问喵喵一个问题吧。
+          还没有历史对话，开始一个医学研究问题吧。
         </div>
       </div>
     </template>

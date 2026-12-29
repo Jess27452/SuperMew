@@ -9,6 +9,7 @@ import {
 describe('skill presentation', () => {
   it('uses concise Chinese copy for registered skills', () => {
     expect(skillCompactName('knowledge-base')).toBe('知识库');
+    expect(skillCompactName('medical-research')).toBe('医学研究');
     expect(skillDisplayName('web-research')).toBe('网页调研');
     expect(
       skillDisplaySummary({ name: 'sql-assistant', description: 'Analyze authorized data.' })

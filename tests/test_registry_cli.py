@@ -13,7 +13,7 @@ def test_registry_cli_validates_and_lists_safe_catalog(capsys):
 
     assert main(["list-skills", "--role", "user"]) == 0
     catalog = json.loads(capsys.readouterr().out)
-    assert [item["name"] for item in catalog["skills"]] == ["knowledge-base"]
+    assert [item["name"] for item in catalog["skills"]] == ["knowledge-base", "medical-research"]
     assert "instructions" not in catalog["skills"][0]
 
 

@@ -1,0 +1,10 @@
+schema_version: 1
+name: medical-research
+version: 1.0.0
+description: Research biomedical literature using PubMed and uploaded papers with source-grounded synthesis.
+allowed_tools:
+  - search_knowledge_base
+  - search_pubmed
+required_roles: []
+required_secrets: []
+entrypoint: SKILL.md

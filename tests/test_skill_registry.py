@@ -603,10 +603,12 @@ def test_registry_rejects_missing_skill_and_example_skill_loads() -> None:
             "sql_query",
             "web_search",
             "web_fetch",
+            "search_pubmed",
         },
     )
     assert registry.names == (
         "knowledge-base",
+        "medical-research",
         "sql-assistant",
         "web-research",
     )
