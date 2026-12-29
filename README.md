@@ -1,4 +1,28 @@
-# SuperMew · 喵喵助手
+# MedScholar · Medical Research Agent
+
+MedScholar 是基于 [SuperMew](https://github.com/icey1287/SuperMew)（MIT License）
+扩展的医学文献研究助手。原有 RAG、LangGraph、FastAPI、Milvus、Redis、PostgreSQL 与权限机制继续保留；
+新增医学研究 Skill 和 PubMed 文献搜索工具。原项目版权和许可证见 [LICENSE](LICENSE)。
+
+## 医学研究快速开始
+
+启动服务后，选择「医学研究」能力，或在对话中输入：
+
+```text
+/medical-research Compare observational and randomized evidence on estrogen and Alzheimer's disease.
+```
+
+- Agent 可调用 `search_pubmed`，先通过 NCBI ESearch 查找 PMID，再通过 EFetch 获取标题、期刊、出版年、DOI、研究类型和可用摘要。
+- 可上传有权使用的医学论文，让原有 `search_knowledge_base` 提供分块证据；PubMed 与本地证据分别引用。
+- 每次 PubMed 搜索最多 8 条文献；缺失摘要、部分结果和 API 故障会明确标识。
+- 不要求 PubMed API key；本地开发可选设置 `PUBMED_EMAIL` 为维护者联系邮箱。遵守 [NCBI 调用政策](https://www.ncbi.nlm.nih.gov/home/about/policies/)；多实例部署前需协调共享出口限流。
+- PubMed 摘要可能受版权保护，系统应总结而非复述全文。本项目仅供研究和教育，不用于个体诊疗；不要上传或向外部检索发送患者身份数据。
+
+实现入口：[PubMed Client](backend/tools/pubmed_client.py) · [Tool Adapter](backend/tools/pubmed.py) · [医学研究 Skill](skills/medical-research/SKILL.md)。
+
+当前为 MVP：PubMed 链接来自检索结果，LLM 按 Skill 约束引用；尚未实现独立的自动引用/结论核验器、全文抓取或医学评测基准。
+
+### 原有 SuperMew 平台与部署说明
 
 SuperMew 是一个桌面端知识库助手。上传一份产品手册，试着问「节能模式能用多久」，你可以在同一个对话里看到它找了哪些段落、为什么需要追问，以及回答里的每个数字来自哪里。
 
@@ -99,6 +123,7 @@ uv run --locked python -m backend.tools.registry_cli validate
 
 | 能力 | 使用方式 |
 | --- | --- |
+| 医学研究 | `/medical-research`。结合 PubMed 公开文献与上传论文，输出带 PMID 链接的研究摘要。 |
 | 知识库 | `/knowledge-base`。默认每次最多拆 4 个子问题，同时检索 2 个，由 `RAG_MAX_SUBQUERIES` 和 `RAG_MAX_CONCURRENT_SUBQUERIES` 控制。外部精排需要设置 `RERANK_MODEL`、`RERANK_BINDING_HOST`、`RERANK_API_KEY` |
 | 网页调研 | `/web-research`。管理员在「Skill / Tool」启用后可用 `web_search` 和 `web_fetch`，网页引用使用本次 Run 的来源编号。[联网配置](docs/runbooks/web-research.md) |
 | 只读 SQL | `/sql-assistant`。独立的 PostgreSQL 只读账号、允许访问的表和管理员权限共同决定可查询范围。[配置与示例](docs/runbooks/sql-assistant.md) |
