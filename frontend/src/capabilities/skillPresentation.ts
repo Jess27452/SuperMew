@@ -8,6 +8,12 @@ interface SkillPresentation {
 }
 
 const presentations: Record<string, SkillPresentation> = {
+  'medical-research': {
+    label: '医学文献研究',
+    compactLabel: '医学研究',
+    summary: '检索 PubMed 与本地论文，提供证据引用',
+    icon: 'fa-solid fa-flask',
+  },
   'knowledge-base': {
     label: '知识库问答',
     compactLabel: '知识库',
